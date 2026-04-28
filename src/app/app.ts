@@ -1,16 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { Header } from './layout/header/header';
-import { Footer } from './layout/footer/footer';
-import { LoginComponent } from './pages/login/login';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Header } from './components/header/header';
+import { Footer } from './components/footer/footer';
+import { SnackbarComponent } from './components/snackbar/snackbar';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Header, LoginComponent, Footer],
+  imports: [
+    RouterOutlet, 
+    Header, 
+    Footer,
+    SnackbarComponent
+  ],
   templateUrl: './app.html',
-  styleUrls: ['./app.css']
 })
-export class App {
-  protected readonly title = signal('aula-9');
-
-}
+export class App {}

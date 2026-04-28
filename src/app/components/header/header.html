@@ -1,11 +1,17 @@
 <header class="header">
   <div class="logo">EduPlay</div>
   <nav class="nav-buttons">
+
+    @if (isAuthenticated()) {
+      <span class="username">{{ username() }}</span>
+    }
+
     <button class="nav-btn" (click)="onAboutClick()">
       Acerca de
     </button>
     <button class="nav-btn btn-primary" (click)="onLoginClick()">
-      {{ getLoginButtonText() }}
+      {{ isAuthenticated() ? 'Logout' : 'Login' }}
     </button>
+
   </nav>
 </header>

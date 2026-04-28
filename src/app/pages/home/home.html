@@ -1,1 +1,17 @@
-<p>home works!</p>
+<div class="home-container">
+  <h1 class="welcome">Hola, {{ _authService.currentUser()?.username }}!</h1>
+  <p class="welcome-sub">Elige qué quieres hacer hoy</p>
+
+  @for (section of menuSections(); track section.label) {
+    <p class="section-label">{{ section.label }}</p>
+    <div class="menu-grid">
+      @for (item of section.items; track item.route) {
+        <div class="menu-card" (click)="navigate(item.route)">
+          <span class="card-label">{{ item.label }}</span>
+          <span class="card-title">{{ item.title }}</span>
+          <span class="card-desc">{{ item.description }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>
