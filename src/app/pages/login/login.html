@@ -3,35 +3,40 @@
     <h2>Login</h2>
 
     <form [formGroup]="form" (ngSubmit)="login()">
-      
       <input
         type="text"
         placeholder="Email"
         formControlName="username"
+        [class.input-error]="form.controls.username.touched && form.controls.username.invalid"
       />
-      <div class="error" *ngIf="form.controls.username.touched && form.controls.username.invalid">
-        El usuario es obligatorio
-      </div>
+      @if (form.controls.username.touched && form.controls.username.invalid) {
+        <div class="error">El usuario es obligatorio</div>
+      }
 
       <input
         type="password"
         placeholder="Password"
         formControlName="password"
+        [class.input-error]="form.controls.password.touched && form.controls.password.invalid"
       />
-      <div class="error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
-        La contraseña es obligatoria
-      </div>
-      
-      <button 
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <div class="error">La contraseña es obligatoria</div>
+      }
+
+      <button
         type="submit"
         [disabled]="form.invalid || isSubmitting()"
       >
-        Login
+        @if (isSubmitting()) {
+          Cargando...
+        } @else {
+          Ingresar
+        }
       </button>
     </form>
 
     <div class="signup">
-      ¿No tienes una cuenta? <a href="#">Registrate</a>
+      ¿No tienes una cuenta? <a routerLink="/register">Regístrate</a>
     </div>
   </div>
 </div>

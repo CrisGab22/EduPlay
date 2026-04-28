@@ -1,11 +1,16 @@
 .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0px 30px;
+  padding: 0 30px;
   background: linear-gradient(90deg, #7c3aed, #5e2afc);
   color: white;
-  height: 7dvh;
+  height: 60px;
   font-size: 22px;
   font-weight: 600;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
@@ -21,6 +26,12 @@
   display: flex;
   gap: 15px;
   align-items: center;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.9;
 }
 
 .nav-btn {

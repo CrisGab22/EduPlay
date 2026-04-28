@@ -1,6 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal, effect } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { AuthService } from '../../services/auth';
+import { Routes } from '../../types/enums/Routes';
+import { Router } from '@angular/router';
+import { SnackbarService } from '../../services/snackbar';
 
 @Component({
   selector: 'app-login',
@@ -9,27 +13,37 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
 })
-export class LoginComponent {
-  username = signal('');
-  password = signal('');
+export default class LoginComponent {
+  constructor(
+    private readonly _authService: AuthService,
+    private readonly _router: Router,
+    private readonly snackbarService: SnackbarService
+  ) {
+    if (this._authService.isAuthenticated()) {
+      this._router.navigate([Routes.Home]);
+    }
+  }
+
   isSubmitting = signal(false);
 
   form = new FormGroup({
-      username: new FormControl<string>('', {
-        nonNullable: true,
-        validators: [Validators.required]
-      }),
-      password: new FormControl<string>('', {
-        nonNullable: true,
-        validators: [Validators.required]
-      }),
-    });;
+    username: new FormControl<string>('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+    password: new FormControl<string>('', {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
+  });
 
-  constructor() {
-    this.form.valueChanges.subscribe(values => {
-      this.username.set(values.username ?? '');
-      this.password.set(values.password ?? '');
-    });
+
+  get username() {
+    return this.form.controls.username.value;
+  }
+
+  get password() {
+    return this.form.controls.password.value;
   }
 
   login() {
@@ -40,7 +54,14 @@ export class LoginComponent {
 
     this.isSubmitting.set(true);
 
-    alert('Se procederá a validar las credenciales de acceso');
+    const success = this._authService.login(this.username, this.password);
+
+    if (!success) {
+      this.snackbarService.error('Credenciales incorrectas');
+    }else {
+      this.snackbarService.success('¡Acceso concedido!');
+      this._router.navigate([Routes.Home]);
+    }
     this.isSubmitting.set(false);
   }
 }

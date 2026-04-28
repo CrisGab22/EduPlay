@@ -16,7 +16,6 @@ export class AuthService {
   private readonly routePermissions: Record<string, UserRole[]> = {
     [Routes.Home]:      Object.values(UserRole),
     [Routes.About]:     Object.values(UserRole),
-    [Routes.Dashboard]: [UserRole.Admin],
   };
 
   public login(username: string, password: string): boolean {
